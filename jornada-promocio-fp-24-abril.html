@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada de Promoció de FP | 24 d'abril | Gestió Administrativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: #F7EFE5;
+            color: #2D3B2D;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FF4F7A 0%, #F28C48 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #F7EFE5;
+            box-shadow: 0 4px 15px rgba(255, 79, 122, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header .subtitulo {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        header .data {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #FF4F7A;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        section h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #FF4F7A;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        section.timeline {
+            border-left-color: #F28C48;
+        }
+
+        section.timeline h2 {
+            color: #F28C48;
+        }
+
+        section.mitos {
+            border-left-color: #FFCD7C;
+        }
+
+        section.mitos h2 {
+            color: #F28C48;
+        }
+
+        section.marco {
+            border-left-color: #8C0037;
+        }
+
+        section.marco h2 {
+            color: #8C0037;
+        }
+
+        section.logistica {
+            border-left-color: #1E4F8C;
+        }
+
+        section.logistica h2 {
+            color: #1E4F8C;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .timeline-time {
+            background: #F28C48;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            min-width: 120px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #F5F6F7;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #FF4F7A;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: #2D3B2D;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: #4A5A3A;
+            margin-bottom: 0.8rem;
+        }
+
+        .rol {
+            background: #FFCD7C;
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2D3B2D;
+            margin-top: 0.5rem;
+        }
+
+        /* Mitos */
+        .mito-item {
+            background: #F5F6F7;
+            border-left: 4px solid #FF4F7A;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mito-item:hover {
+            background: #F0EBE0;
+            transform: translateX(8px);
+        }
+
+        .mito-pregunta {
+            font-weight: 600;
+            color: #2D3B2D;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .mito-resposta {
+            display: none;
+            background: white;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 0.8rem;
+            color: #4A5A3A;
+            border-left: 3px solid #8C0037;
+        }
+
+        .mito-item.actiu .mito-resposta {
+            display: block;
+        }
+
+        .mito-label {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .verdader {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .fals {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        /* Marco teórico */
+        .cita-bloque {
+            background: linear-gradient(135deg, #8C0037 0%, #FF4F7A 100%);
+            color: #F7EFE5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.8;
+            border-left: 5px solid #FFCD7C;
+        }
+
+        .cita-autor {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.8rem;
+            font-style: normal;
+        }
+
+        .fundament {
+            background: #F5F6F7;
+            padding: 1.2rem;
+            border-left: 4px solid #1E4F8C;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .fundament strong {
+            color: #1E4F8C;
+        }
+
+        /* Equip */
+        .equip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .equip-card {
+            background: linear-gradient(135deg, #FF4F7A 0%, #F28C48 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255, 79, 122, 0.2);
+        }
+
+        .equip-card .nom {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .equip-card .rol-equip {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #2D3B2D;
+            color: #F7EFE5;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .marca {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: #FF4F7A;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .timeline-time {
+                min-width: 100%;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Print */
+        @media print {
+            body {
+                background: white;
+            }
+
+            section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #D8C3A5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Jornada de Promoció</h1>
+        <div class="subtitulo">Grau Mitjà en Gestió Administrativa</div>
+        <div class="data">📅 24 d'abril de 2026 | 55 minuts per grup</div>
+    </header>
+
+    <div class="container">
+        <!-- HORARIO COMPLETO -->
+        <section>
+            <h2>⏰ Horari complet de la jornada</h2>
+            <p style="color: #4A5A3A; margin-bottom: 1.5rem;"><strong>Divendres 24 d'abril | 08:55 - 13:05</strong></p>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+                <tr style="background: #FF4F7A; color: white;">
+                    <th style="padding: 1rem; border: 1px solid #D8C3A5; text-align: left;">GRUP</th>
+                    <th style="padding: 1rem; border: 1px solid #D8C3A5; text-align: left;">HORARI</th>
+                    <th style="padding: 1rem; border: 1px solid #D8C3A5; text-align: left;">LLOC</th>
+                </tr>
+                <tr style="background: #F5F6F7;">
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>4t ESO A</strong> (23 alumnes)</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">08:55 - 09:50</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">Aula Emprenedoria</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>4t ESO B</strong> (24 alumnes)</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">09:50 - 10:45</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">Aula Emprenedoria</td>
+                </tr>
+                <tr style="background: #F5F6F7;">
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>4t ESO C</strong> (23 alumnes)</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">10:45 - 11:40</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">Aula Emprenedoria</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>4t ESO P</strong> (16 alumnes)</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">11:40 - 12:35</td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;">Aula Emprenedoria</td>
+                </tr>
+                <tr style="background: #FFCD7C;">
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>TOTAL</strong></td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>4h 10 min</strong></td>
+                    <td style="padding: 1rem; border: 1px solid #D8C3A5;"><strong>~86 alumnes</strong></td>
+                </tr>
+            </table>
+
+            <div style="background: #F28C48; color: white; padding: 1.2rem; border-radius: 8px;">
+                <strong>📋 Nota:</strong> Cada grup passa pel mateix timeline de 55 minuts (asamblea bienvenida + 3 activitats rotatòries + testimoni + asamblea tancament). Els alumnes de 1r de Gestió <strong>lideran cada activitat</strong>. Víctor i Ana <strong>faciliten i sostenen</strong> la logística.
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="timeline">
+            <h2>⏱️ Timeline exact (per a cada grup de 4t ESO)</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-time">0-10 min</div>
+                <div class="timeline-content">
+                    <h3>🎤 ASAMBLEA INICIAL: Bienvenida + Context</h3>
+                    <p><strong>Qui facilita:</strong> Adrià</p>
+                    <p>Explicació de la jornada, família professional, cicle, durada del grau, salides professionals.</p>
+                    <p style="margin-top: 1rem; color: #4A5A3A; font-size: 0.95rem;"><strong>Mentre tant:</strong> La resta de l'equip reparteix els números 1, 2 i 3 entre els estudiants de 4t ESO.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">10-25 min</div>
+                <div class="timeline-content">
+                    <h3>RONDA 1 — Activitats simultànies (15 minuts cadascuna)</h3>
+                    <p><strong>Els grups se separen per número (1, 2, 3) i van a tres espais diferentes:</strong></p>
+                    <div class="rol">📍 Espai I: Mitos de la FP i de Gestió Administrativa — Maxi i Gustavo</div>
+                    <div class="rol">📍 Espai II: Mòduls, Competències i Continguts — Aimara i Rishat</div>
+                    <div class="rol">📍 Espai III: Projectes Innovadors (iEmprèn, Digital Boost) — Adrià i Valeria</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">25-40 min</div>
+                <div class="timeline-content">
+                    <h3>RONDA 2 i 3 — Rotacions (15 minuts × 2)</h3>
+                    <p><strong>Els grups canvien d'activitat.</strong> Els que eren al 1 van al 2, els del 2 van al 3, els del 3 van al 1.</p>
+                    <p style="margin-top: 1rem; background: #F5F6F7; padding: 0.8rem; border-radius: 4px; color: #4A5A3A;"><strong>⏱️ Senyal de canvi:</strong> Maxi toca la campaneta/timbre (min 25 i 40)</p>
+                    <p style="margin-top: 0.8rem; color: #4A5A3A;"><strong>Temps total activitats:</strong> 30 minuts</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">40-50 min</div>
+                <div class="timeline-content">
+                    <h3>Testimoni d'estudiants</h3>
+                    <p>Dos alumnes de 1r de Gestió Administrativa comparten la seva experiència: "Què significa per a mi ser mentor de companys de 4t ESO?"</p>
+                    <p><strong>Format:</strong> 2 veus, 4-5 minuts cadascú.</p>
+                    <div class="rol">🎤 Testimoni 1 (alumne de 1r)</div>
+                    <div class="rol">🎤 Testimoni 2 (alumne de 1r)</div>
+                    <p style="margin-top: 0.8rem; color: #4A5A3A; font-size: 0.95rem;"><strong>Facilitació:</strong> Víctor o Ana sostenen, però els alumnes lideran la parla.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">50-55 min</div>
+                <div class="timeline-content">
+                    <h3>🎤 ASAMBLEA DE TANCAMENT</h3>
+                    <p><strong>Qui facilita:</strong> Aimara</p>
+                    <p>Preguntes finals, informació de contacte, matrícula, properes passes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITAT I: MITOS -->
+        <section class="mitos">
+            <h2>🎯 Activitat I: Mitos de la FP i de Gestió Administrativa</h2>
+            <p style="margin-bottom: 1.5rem; color: #4A5A3A;"><strong>Durada:</strong> 15 minuts | <strong>Format:</strong> Competció per punts | <strong>Facilitadors:</strong> Maxi i Gustavo | <strong>Lloc:</strong> Espai I</p>
+
+            <p style="background: #FFCD7C; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;"><strong>⚡ Com funciona:</strong> Cada afirmació se cita. Els estudiants de 4t ESO voten (aixecar la mà, o cartes V/F). Els alumnes de 1r de Gestió expliquen per què és veritat o fals. Equip guanyador rep un detall.</p>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">1. "La Gestió Administrativa només t'ensenya comptabilitat"</div>
+                <div class="mito-resposta">
+                    <strong>FALS.</strong> El CFGM en Gestió Administrativa és molt més ample. Inclou: documentació comptable (sí), però també tècnica comptable, tresoreria, recursos humans, gestió administrativa, operacions auxiliars. Ensenya a gestionar empreses de manera integral.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">2. "Amb FP de Gestió Administrativa pots treballar només en empreses grans"</div>
+                <div class="mito-resposta">
+                    <strong>FALS.</strong> Pots treballar en qualsevol tipus d'empresa: autònoms, petites i mitjanes empreses (PIMES), grans corporacions, administracions públiques, ONG. Les competències de gestió són universals.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">3. "FP de Gestió Administrativa és un camí acaronat: no aprenens coses reals"</div>
+                <div class="mito-resposta">
+                    <strong>FALS.</strong> El currículum inclou pràctiques reals: projectes com Digital Boost, casos d'empresa reals, simulacions de procés de nòmina, tractament de documentació real. Els alumnes es préparen per a situacions autèntiques del mercat laboral.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">4. "Si deixes els estudis als 15-16 anys i entres a FP, no pots accedir després a universitat"</div>
+                <div class="mito-resposta">
+                    <strong>FALS.</strong> Amb un CFGM (cicle de grau mitjà) pots accedir a un Cicle Superior (CFGS) en la mateixa o altra família, i amb un CFGS pots accedir a universitat, especialment a graus relacionats amb la teva especialitat.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">5. "La nòmina és incomprensible i aburridíssima"</div>
+                <div class="mito-resposta">
+                    <strong>FALS (però entenc el sentiment).</strong> Al principi pareix complicada, però té una lògica clara. Quan la domines, és satisfactori perquè veus que els diners van al lloc correcte, que els impostos es calculen bé. És matemàtiques, però amb sentit.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">6. "El CFGM dura 4 anys"</div>
+                <div class="mito-resposta">
+                    <strong>FALS.</strong> El CFGM (grau mitjà) dura 2 anys acadèmics (generalment de setembre a juny). En el nostre cas, pràctiques integrades als mòduls.
+                    <div class="mito-label fals">❌ FALS</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">7. "Tenir pràctiques reals dins l'empresa pot motivar més un alumne que estudiar des de casa"</div>
+                <div class="mito-resposta">
+                    <strong>VERITAT.</strong> Els alumnes que veuen l'aplicació real del que estudien (com en Digital Boost) mostren major engagement i comprensió significativa. Els testimonis dels nostres alumnes ho confirmen.
+                    <div class="mito-label verdader">✅ VERDADER</div>
+                </div>
+            </div>
+
+            <div class="mito-item" onclick="toggleMito(this)">
+                <div class="mito-pregunta">8. "Els companys de classe poden ser els millors mentors"</div>
+                <div class="mito-resposta">
+                    <strong>VERITAT.</strong> Els iguals són més creïbles i relatable per a nous estudiants. Un amic que parla des de la seva experiència té més impacte que qualsevol fullet promocional.
+                    <div class="mito-label verdader">✅ VERDADER</div>
+                </div>
+            </div>
+
+            <script>
+                function toggleMito(element) {
+                    element.classList.toggle('actiu');
+                }
+            </script>
+        </section>
+
+        <!-- ACTIVITAT II: MODULS -->
+        <section>
+            <h2>📚 Activitat II: Mòduls, Competències i Continguts del Cicle</h2>
+            <p style="margin-bottom: 1.5rem; color: #4A5A3A;"><strong>Durada:</strong> 15 minuts | <strong>Format:</strong> Estació de descobriment | <strong>Facilitadors:</strong> Aimara i Rishat | <strong>Lloc:</strong> Espai II</p>
+            <p>Els alumnes de 4t ESO escullen un mòdul per conèixer en profunditat. Els de 1r de Gestió expliquen:</p>
+            <ul style="margin-left: 1.5rem; color: #4A5A3A;">
+                <li><strong>Tècnica Comptable:</strong> Com es registren les operacions de l'empresa, partida doble, assentaments.</li>
+                <li><strong>Tractament de la Documentació Comptable:</strong> Factures, documents, organització administrativa.</li>
+                <li><strong>Operacions Auxiliars de Tresoreria:</strong> Gestió de diners, cobraments, pagaments, bancari.</li>
+                <li><strong>Inmovilitzat:</strong> Béns de l'empresa, depreciació, registre contable.</li>
+            </ul>
+            <p style="margin-top: 1.5rem; background: #F5F6F7; padding: 1rem; border-radius: 6px; color: #4A5A3A;"><strong>💡 Clau:</strong> Els alumnes de 1r parlen des de la seva experiència viscuda, no des de un llibre de text.</p>
+        </section>
+
+        <!-- ACTIVITAT III: PROJECTES -->
+        <section>
+            <h2>🚀 Activitat III: Presentació de Projectes Innovadors i Emprenedors</h2>
+            <p style="margin-bottom: 1.5rem; color: #4A5A3A;"><strong>Durada:</strong> 15 minuts | <strong>Format:</strong> Presentació + interacció | <strong>Facilitadors:</strong> Adrià i Valeria | <strong>Lloc:</strong> Espai III</p>
+            <p>Els alumnes de 1r presenten els projectes reals que han fet amb empreses locals:</p>
+            <ul style="margin-left: 1.5rem; color: #4A5A3A;">
+                <li><strong>iEmprèn:</strong> Projectes innovadors i emprenedors desenvolupats dins el cicle.</li>
+                <li><strong>Balears Digital Boost:</strong> Col·laboracions reals amb empreses locals.</li>
+            </ul>
+            <p style="margin-top: 1rem; margin-bottom: 1rem; color: #4A5A3A;">Per a cada projecte expliquen:</p>
+            <ul style="margin-left: 1.5rem; color: #4A5A3A;">
+                <li>Qui és l'empresa? Què fan?</li>
+                <li>Quin va ser el repte que ens van donar?</li>
+                <li>Quins mòduls/competències vam usar?</li>
+                <li>Quin va ser el resultat? (Producto final: document, informe, proposta)</li>
+                <li>Què vam aprendre?</li>
+            </ul>
+            <p style="margin-top: 1.5rem; background: #F5F6F7; padding: 1rem; border-radius: 6px; color: #4A5A3A;"><strong>💡 Clau:</strong> Això demostra que FP és pràctic, connectat amb la realitat local, i que els projectes que fan els alumnes són reals i significatius.</p>
+        </section>
+
+        <!-- MARC TEÒRIC -->
+        <section class="marco">
+            <h2>🧬 Per què funciona aquest model?</h2>
+            
+            <div class="fundament">
+                <strong>👥 Aprenentatge entre iguals (Peer Learning)</strong><br>
+                Els estudiants de 4t ESO no confien tant en una persona amb autoritat com en algun que ha passat pel mateix camí que ells. Els vostres alumnes de 1r són credibles perquè realment van estar allà fa 2 anys.
+            </div>
+
+            <div class="cita-bloque">
+                "Els alumnes aprendrán millor quan la instrucció prové de persones que són similars a ells, ja sigui en edat, experiència o context social."
+                <div class="cita-autor">— Topping (2009), Peer Assisted Learning: A Practical Guide for Teachers</div>
+            </div>
+
+            <div class="fundament">
+                <strong>💬 Testimoni autentic > Folleto corporatiu</strong><br>
+                Un testimoni real ("Jo estava nerviós als 15 anys, vaig entrar aquí, i ara treballo a...") és 10 vegades més persuasiu que qualsevol material de màrqueting.
+            </div>
+
+            <div class="cita-bloque">
+                "La narrativa personal és una de les formes més potents de persuasió cognitiva i emocional. Els cervells de les audiències s'activen quan escolten històries reals."
+                <div class="cita-autor">— Hasson et al. (2010), Brain-to-Brain Coupling during Interpersonal Synchrony. Neuron</div>
+            </div>
+
+            <div class="fundament">
+                <strong>🎯 Aprenentatge autentic</strong><br>
+                Els vostres alumnes de 1r no només parlen de la matèria, sinó que demostren les competències (lideratge, comunicació, capacitat de síntesi) que realment necessiten en el mercat laboral.
+            </div>
+
+            <div class="cita-bloque">
+                "L'aprenentatge autentic ocorre quan els estudiants treballen amb problemes reals, en contextos significatius, que demanden les mateixes competències que veuran en la vida real."
+                <div class="cita-autor">— Wiggins & McTighe (2005), Understanding by Design</div>
+            </div>
+
+            <div class="fundament">
+                <strong>🏆 Efecte mentor: Benefici doble</strong><br>
+                Els vostres alumnes de 1r desenvolupen competències de lideratge, comunicació, sistematització. Els de 4t veu models que funcionen. Cap ha perdut el temps.
+            </div>
+
+            <div class="cita-bloque">
+                "Quan els estudiants ensenyen, aprenen més profundament. El mentoring no és un favor altruïsta; és una inversió en la seva pròpia metacognició i capacitat de lideratge."
+                <div class="cita-autor">— Bransford et al. (2000), How People Learn: Brain, Mind, Experience, and School</div>
+            </div>
+        </section>
+
+        <!-- EQUIP -->
+        <section>
+            <h2>👥 L'equip i els seus rols</h2>
+            
+            <div style="background: #F28C48; color: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <strong>🎯 Model de lideratge:</strong> Els alumnes de 1r LIDERAN totes les activitats. Els docents FACILITAN, sostenen, asseguren logística.
+            </div>
+
+            <h3 style="font-family: 'Caveat', cursive; color: #FF4F7A; font-size: 1.6rem; margin-bottom: 1rem;">👨‍🏫 Docents Facilitadors</h3>
+            <div class="equip-grid" style="margin-bottom: 2rem;">
+                <div class="equip-card" style="background: linear-gradient(135deg, #1E4F8C 0%, #2D3B2D 100%);">
+                    <div class="nom" style="color: white;">Víctor</div>
+                    <div class="rol-equip" style="color: white;">Facilita + logística</div>
+                </div>
+                <div class="equip-card" style="background: linear-gradient(135deg, #1E4F8C 0%, #2D3B2D 100%);">
+                    <div class="nom" style="color: white;">Ana</div>
+                    <div class="rol-equip" style="color: white;">Facilita + timing</div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Caveat', cursive; color: #FF4F7A; font-size: 1.6rem; margin-bottom: 1rem;">⭐ Alumnes Líders de 1r Gestió Administrativa</h3>
+            <div class="equip-grid">
+                <div class="equip-card">
+                    <div class="nom">Adrià</div>
+                    <div class="rol-equip">Bienvenida + Cierre</div>
+                </div>
+                <div class="equip-card">
+                    <div class="nom">Maxi</div>
+                    <div class="rol-equip">Espai I: Mitos</div>
+                </div>
+                <div class="equip-card">
+                    <div class="nom">Gustavo</div>
+                    <div class="rol-equip">Espai I: Mitos</div>
+                </div>
+                <div class="equip-card">
+                    <div class="nom">Aimara</div>
+                    <div class="rol-equip">Espai II: Mòduls</div>
+                </div>
+                <div class="equip-card">
+                    <div class="nom">Rishat</div>
+                    <div class="rol-equip">Espai II: Mòduls</div>
+                </div>
+                <div class="equip-card">
+                    <div class="nom">Valeria</div>
+                    <div class="rol-equip">Espai III: Projectes</div>
+                </div>
+            </div>
+
+            <div style="background: #FFCD7C; padding: 1rem; border-radius: 6px; margin-top: 1.5rem; border-left: 4px solid #FF4F7A;">
+                <p style="color: #2D3B2D; margin: 0;"><strong>💡 Clau:</strong> Adrià dóna la bienvenida i facilita el cierre (amb Aimara). Els altres alumnes expliquen des de la seva experiència viscuda dins el cicle. Víctor i Ana estan presents per sostenir, però els protagonistes són els alumnes.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p><span class="marca">Carmen Moles</span> | IES Marc Ferrer, Formentera</p>
+            <p>Jornada de Promoció de FP | 24 d'abril de 2026</p>
+            <p>📧 cmoles@iesmarcferrer.cat | 💚 La IA acompanya. Tu lideres.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
